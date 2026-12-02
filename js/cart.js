@@ -53,6 +53,22 @@ function saveCart() {
   }
 }
 
+let toast;
+let toastTimer;
+function notifySuccess(message) {
+  cartFeedback.textContent = message;
+  if (!toast) {
+    toast = document.createElement("p");
+    toast.className = "action-toast";
+    toast.setAttribute("aria-hidden", "true");
+    document.body.append(toast);
+  }
+  toast.textContent = message;
+  toast.hidden = false;
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => { toast.hidden = true; }, 4500);
+}
+
 function updateCartControls() {
   cartBadge.textContent = cartIds.length;
   cartBadge.hidden = !cartIds.length;
@@ -87,7 +103,7 @@ for (const button of addButtons) {
     if (!cartIds.includes(id)) {
       cartIds.push(id);
       saveCart();
-      cartFeedback.textContent = item.name + " добавлен в корзину.";
+      notifySuccess("Добавлено в корзину: " + item.name + ".");
     }
     updateCartControls();
   });
@@ -110,8 +126,14 @@ function productEntries() {
   return cartIds.map((id) => inventory.get(id));
 }
 
-function orderTotal(items) {
-  return items.reduce((sum, item) => sum + item.price, 0);
+function orderTotals(items) {
+  let total = 0;
+  let savings = 0;
+  for (const item of items) {
+    total += Math.round(item.price * 100);
+    savings += Math.round(discount(item) * 100);
+  }
+  return { amount: total / 100, savings: savings / 100, original: (total + savings) / 100 };
 }
 
 if (cartBody) {
@@ -119,6 +141,9 @@ if (cartBody) {
   const cartCount = document.querySelector("#cart-count");
   const cartItems = document.querySelector("#cart-items");
   const subtotal = document.querySelector("#cart-subtotal");
+  const original = document.querySelector("#cart-original");
+  const savings = document.querySelector("#cart-savings");
+  const savingsRow = document.querySelector("#cart-savings-row");
   const checkoutLink = document.querySelector("#checkout-link");
 
   function renderCart() {
@@ -126,7 +151,11 @@ if (cartBody) {
     cartCount.textContent = hasItems ? "Позиций: " + cartIds.length : "";
     cartBody.hidden = !hasItems;
     cartEmpty.hidden = hasItems;
-    subtotal.textContent = formatPrice(orderTotal(productEntries()));
+    const totals = orderTotals(productEntries());
+    subtotal.textContent = formatPrice(totals.amount);
+    original.textContent = formatPrice(totals.original);
+    savings.textContent = "−" + formatPrice(totals.savings);
+    savingsRow.hidden = !totals.savings;
     checkoutLink.href = cartLink("order.html");
 
     const rows = productEntries().map((item) => {
@@ -159,7 +188,8 @@ if (cartBody) {
   cartItems.addEventListener("click", (event) => {
     const remove = event.target.closest("[data-remove]");
     if (!remove) return;
-    const previousIndex = cartIds.indexOf(remove.dataset.remove);
+    const id = remove.dataset.remove;
+    const previousIndex = cartIds.indexOf(id);
     cartIds = cartIds.filter((id) => id !== remove.dataset.remove);
     saveCart();
     renderCart();
@@ -167,6 +197,7 @@ if (cartBody) {
     const nextFocus = remaining[Math.min(previousIndex, remaining.length - 1)] ??
       cartEmpty.querySelector("a");
     nextFocus.focus();
+    notifySuccess("Удалено из корзины: " + inventory.get(id).name + ".");
   });
   renderCart();
   function refreshCartPage() {
@@ -186,11 +217,23 @@ const checkoutProducts = instantId === null
   : inventory.has(instantId) ? [inventory.get(instantId)] : [];
 if (checkoutBody && checkoutProducts.length) {
   const form = document.querySelector("#order");
-  const subtotal = orderTotal(checkoutProducts);
+  const totals = orderTotals(checkoutProducts);
+  const subtotal = totals.amount;
   const address = form.elements.namedItem("address");
   const addressField = document.querySelector("#delivery-address");
   const submit = form.querySelector('button[type="submit"]');
   const confirmation = document.querySelector("#confirmation");
+  const delivery = form.elements.namedItem("delivery");
+  const paymentChoice = form.elements.namedItem("payment");
+  const cashAmount = form.elements.namedItem("cashAmount");
+  const cashField = document.querySelector("#cash-field");
+  const changeAmount = document.querySelector("#change-amount");
+  const paymentHelp = document.querySelector("#payment-help");
+  const paymentInstructions = {
+    card: "Оплатите картой на терминале при получении.",
+    sbp: "При получении покажут QR-код для оплаты через приложение банка.",
+    cash: "Подготовьте наличные к получению заказа. Можно заранее указать сумму для сдачи.",
+  };
   const paymentNames = { card: "картой", sbp: "через СБП", cash: "наличными" };
 
   document.querySelector("#checkout-empty").hidden = true;
@@ -203,6 +246,8 @@ if (checkoutBody && checkoutProducts.length) {
     backLink.href = cartLink("cart.html");
   }
   document.querySelector("#checkout-subtotal").textContent = formatPrice(subtotal);
+  document.querySelector("#checkout-savings").textContent = "−" + formatPrice(totals.savings);
+  document.querySelector("#checkout-savings-row").hidden = !totals.savings;
   const items = checkoutProducts.map((item) => {
     const row = document.createElement("li");
     const name = document.createElement("span");
@@ -214,25 +259,87 @@ if (checkoutBody && checkoutProducts.length) {
   });
   document.querySelector("#checkout-items").replaceChildren(...items);
 
-  function updateDelivery() {
-    const courier = form.elements.namedItem("delivery").value === "courier";
+  const guest = form.elements.namedItem("guest");
+  const phone = form.elements.namedItem("phone");
+  const email = form.elements.namedItem("email");
+  const validators = new Map([
+    [guest, () => guest.value.trim().length < 2 ? "Введите имя, минимум два символа." : ""],
+    [phone, () => {
+      const value = phone.value.trim();
+      return /^\+?[0-9 ()-]+$/.test(value) && /^\d{10,11}$/.test(value.replace(/\D/g, ""))
+        ? "" : "Введите телефон из 10 или 11 цифр.";
+    }],
+    [email, () => email.validity.valid ? "" : "Введите корректный адрес электронной почты."],
+    [address, () => address.disabled || address.value.trim() ? "" : "Введите адрес доставки."],
+    [cashAmount, () => {
+      if (cashAmount.disabled) return "";
+      if (cashAmount.validity.badInput || cashAmount.validity.stepMismatch) return "Введите сумму в рублях с точностью до копеек.";
+      return cashAmount.validity.rangeUnderflow
+        ? "Указанная сумма меньше суммы заказа." : "";
+    }],
+  ]);
+
+  function showFieldError(field, message) {
+    const error = document.getElementById(field.getAttribute("aria-describedby"));
+    error.textContent = message;
+    error.hidden = !message;
+    if (message) field.setAttribute("aria-invalid", "true");
+    else field.removeAttribute("aria-invalid");
+  }
+
+  let amountDue;
+  function showChange() {
+    const amount = cashAmount.valueAsNumber;
+    const canCalculate = !cashAmount.disabled && cashAmount.validity.valid && Number.isFinite(amount);
+    changeAmount.hidden = !canCalculate;
+    changeAmount.textContent = canCalculate ? "Сдача: " + formatPrice(amount - amountDue) : "";
+  }
+
+  function updateOrder() {
+    const courier = delivery.value === "courier";
     const deliveryPrice = courier && subtotal < 5000 ? 300 : 0;
     addressField.hidden = !courier;
     address.disabled = !courier;
     address.required = courier;
+    if (!courier) showFieldError(address, "");
+
+    const cash = paymentChoice.value === "cash";
+    cashField.hidden = !cash;
+    cashAmount.disabled = !cash;
+    if (!cash) showFieldError(cashAmount, "");
+    paymentHelp.textContent = paymentInstructions[paymentChoice.value];
+    amountDue = subtotal + deliveryPrice;
+    cashAmount.min = amountDue;
+    if (cashAmount.hasAttribute("aria-invalid")) showFieldError(cashAmount, validators.get(cashAmount)());
+    showChange();
     document.querySelector("#checkout-delivery").textContent =
       deliveryPrice ? formatPrice(deliveryPrice) : "Бесплатно";
-    document.querySelector("#total").textContent = formatPrice(subtotal + deliveryPrice);
-    submit.textContent = "Подтвердить заказ на " + formatPrice(subtotal + deliveryPrice);
+    document.querySelector("#total").textContent = formatPrice(amountDue);
+    submit.textContent = "Подтвердить заказ на " + formatPrice(amountDue);
   }
 
   form.addEventListener("change", (event) => {
-    if (event.target.name === "delivery") updateDelivery();
+    if (event.target.name === "delivery" || event.target.name === "payment") updateOrder();
+  });
+  form.addEventListener("input", (event) => {
+    const field = event.target;
+    if (field.hasAttribute("aria-invalid")) showFieldError(field, validators.get(field)());
+    if (field === cashAmount) showChange();
   });
   form.addEventListener("submit", (event) => {
     event.preventDefault();
-    const payment = form.elements.namedItem("payment").value;
-    const pickup = form.elements.namedItem("delivery").value === "pickup";
+    let firstInvalid;
+    for (const [field, validate] of validators) {
+      const message = validate();
+      showFieldError(field, message);
+      if (message) firstInvalid ??= field;
+    }
+    if (firstInvalid) {
+      firstInvalid.focus();
+      return;
+    }
+    const payment = paymentChoice.value;
+    const pickup = delivery.value === "pickup";
     const destination = pickup ? "Самовывоз" : "Доставка курьером";
     const amount = document.querySelector("#total").textContent;
     document.querySelector("#confirmation-details").textContent =
@@ -241,6 +348,7 @@ if (checkoutBody && checkoutProducts.length) {
     checkoutBody.hidden = true;
     confirmation.hidden = false;
     confirmation.focus();
+    notifySuccess("Заказ подтверждён.");
     if (instantId === null) {
       const purchased = new Set(checkoutProducts.map((item) => item.id));
       cartIds = (readStoredCart() ?? cartIds).filter((id) => !purchased.has(id));
@@ -248,6 +356,7 @@ if (checkoutBody && checkoutProducts.length) {
       updateCartControls();
     }
   });
-  updateDelivery();
+  updateOrder();
+  form.noValidate = true;
   submit.disabled = false;
 }

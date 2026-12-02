@@ -1,7 +1,9 @@
 const money = new Intl.NumberFormat("ru-RU", {
   style: "currency",
   currency: "RUB",
-  maximumFractionDigits: 0,
+  minimumFractionDigits: 2,
+  maximumFractionDigits: 2,
+  trailingZeroDisplay: "stripIfInteger",
 });
 
 function formatPrice(value) {
@@ -26,6 +28,14 @@ console.table(
   })),
 );
 
+const productsById = new Map(products.map((item) => [item.id, item]));
+for (const section of document.querySelectorAll("[data-pricing]")) {
+  const item = productsById.get(section.dataset.pricing);
+  for (const price of section.querySelectorAll("[data-price]")) {
+    price.textContent = formatPrice(item[price.dataset.price]);
+  }
+}
+
 const pageParams = new URLSearchParams(location.search);
 const requestedId = pageParams.get("item");
 const selectedItem = products.find((item) => item.id === requestedId) ?? products[0];
@@ -45,7 +55,6 @@ if (catalogFilters) {
   const results = document.querySelector("#results");
   const sort = document.querySelector("#sort-products");
   const grid = document.querySelector(".catalog-grid");
-  const byId = new Map(products.map((item) => [item.id, item]));
   const cards = [...grid.querySelectorAll("[data-item]")];
   const query = searchTerm.toLocaleLowerCase("ru");
   toolbar.querySelector("#clear-search").hidden = !query;
@@ -57,7 +66,7 @@ if (catalogFilters) {
     let visibilityChanged = false;
     const { category, condition, maxPrice, stock } = catalogFilters.elements;
     const visible = cards.filter((card) => {
-      const item = byId.get(card.dataset.item);
+      const item = productsById.get(card.dataset.item);
       const searchable = (item.name + " " + item.specification + " " + item.category).toLocaleLowerCase("ru");
       const match = (!query || searchable.includes(query)) &&
         (!category.value || item.category === category.value) &&
@@ -72,7 +81,7 @@ if (catalogFilters) {
     const list = [...cards];
     if (sort.value) {
       const direction = sort.value === "desc" ? -1 : 1;
-      list.sort((a, b) => direction * (byId.get(a.dataset.item).price - byId.get(b.dataset.item).price));
+      list.sort((a, b) => direction * (productsById.get(a.dataset.item).price - productsById.get(b.dataset.item).price));
     }
     const currentOrder = [...grid.children];
     const orderChanged = list.some((card, index) => card !== currentOrder[index]);

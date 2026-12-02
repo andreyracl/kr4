@@ -47,22 +47,28 @@
       <fieldset class="checkout-section">
         <legend>Получатель</legend>
         <div class="fields">
-          <label>Имя<input name="guest" autocomplete="given-name" maxlength="60" required></label>
-          <label>Телефон<input type="tel" name="phone" autocomplete="tel" maxlength="24" required></label>
-          <label class="field-wide">Электронная почта<input type="email" name="email" autocomplete="email" maxlength="120" required></label>
+          <label>Имя<input name="guest" autocomplete="given-name" maxlength="60" required aria-describedby="guest-error"><span class="field-error" id="guest-error" hidden></span></label>
+          <label>Телефон<input type="tel" name="phone" autocomplete="tel" maxlength="24" placeholder="+7 999 123-45-67" required aria-describedby="phone-error"><span class="field-error" id="phone-error" hidden></span></label>
+          <label class="field-wide">Электронная почта<input type="email" name="email" autocomplete="email" maxlength="120" required aria-describedby="email-error"><span class="field-error" id="email-error" hidden></span></label>
         </div>
       </fieldset>
       <fieldset class="checkout-section">
         <legend>Способ получения</legend>
         <label class="checkout-option"><input type="radio" name="delivery" value="courier" checked> <span>Курьером <small>Бесплатно при заказе от 5 000 ₽</small></span></label>
         <label class="checkout-option"><input type="radio" name="delivery" value="pickup"> <span>Самовывоз <small>Москва, просп. Вернадского, 113</small></span></label>
-        <label class="checkout-field" id="delivery-address">Адрес доставки<input name="address" autocomplete="street-address" maxlength="250" required></label>
+        <label class="checkout-field" id="delivery-address">Адрес доставки<input name="address" autocomplete="street-address" maxlength="250" required aria-describedby="address-error"><span class="field-error" id="address-error" hidden></span></label>
       </fieldset>
       <fieldset class="checkout-section">
         <legend>Оплата при получении</legend>
         <label class="checkout-option"><input type="radio" name="payment" value="card" checked> <span>Картой <small>Курьеру или на кассе</small></span></label>
         <label class="checkout-option"><input type="radio" name="payment" value="sbp"> <span>СБП <small>По QR-коду при получении</small></span></label>
         <label class="checkout-option"><input type="radio" name="payment" value="cash"> <span>Наличными <small>Курьеру или на кассе</small></span></label>
+        <p class="payment-help" id="payment-help" role="status"></p>
+        <label class="checkout-field" id="cash-field" hidden>С какой суммы подготовить сдачу (необязательно)
+          <input type="number" name="cashAmount" inputmode="decimal" step="0.01" disabled aria-describedby="cashAmount-error">
+          <span class="field-error" id="cashAmount-error" hidden></span>
+        </label>
+        <p class="spec" id="change-amount" role="status" hidden></p>
       </fieldset>
       <label class="checkout-field">Комментарий (необязательно)<textarea name="note" rows="3" maxlength="300"></textarea></label>
       <button class="button order-submit" type="submit" disabled>Подтвердить заказ</button>
@@ -74,6 +80,7 @@
       <ul class="checkout-items" id="checkout-items"></ul>
       <dl class="totals">
         <div><dt>Товары</dt><dd id="checkout-subtotal"></dd></div>
+        <div id="checkout-savings-row" hidden><dt>Экономия на товарах</dt><dd id="checkout-savings"></dd></div>
         <div><dt>Доставка</dt><dd id="checkout-delivery"></dd></div>
         <div class="grand-total"><dt>К оплате</dt><dd><span id="total" role="status"></span></dd></div>
       </dl>
