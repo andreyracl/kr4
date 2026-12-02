@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Ресток — магазин б/у техники в Москве. Каталог проверенных устройств с описанием состояния.">
+  <title>Корзина — Ресток</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <script defer src="js/data.js"></script>
+  <script defer src="js/main.js"></script>
+  <script defer src="js/cart.js"></script>
+</head>
+<body id="top">
+<a class="skip" href="#main">К содержанию</a>
+<header class="site-header">
+  <div class="topbar"><div class="wrap topbar-inner">
+    <a href="contacts.html#address">м. «Юго-Западная»</a>
+    <span>Ежедневно с 10:00 до 20:00</span>
+    <a href="contacts.html#address">Москва, просп. Вернадского, 113</a>
+  </div></div>
+  <div class="wrap mast">
+    <a class="brand" href="index.html">
+  <span class="brand-name">Ре<span>сток</span></span>
+  <span class="brand-caption">Магазин б/у техники</span>
+</a>
+    <nav>
+        <a href="index.html">Главная</a>
+        <a href="catalog.html">Каталог</a>
+        <a href="about.html">О нас</a>
+        <a href="contacts.html">Контакты</a>
+    </nav>
+    <div class="header-actions">
+      <a class="button small" href="cart.html" aria-current="page">Корзина<span data-cart-count hidden></span></a>
+    </div>
+  </div>
+</header>
+<p class="visually-hidden" id="cart-feedback" role="status"></p>
+<main id="main" class="wrap">
+  <div class="pagehead"><h1>Корзина</h1><p class="lead" id="cart-count" role="status"></p></div>
+  <div class="panel empty-cart" id="cart-empty">
+    <p>В корзине пока нет товаров.</p>
+    <a class="button" href="catalog.html">Перейти в каталог</a>
+  </div>
+  <div class="checkout-layout" id="cart-body" hidden>
+    <section class="panel">
+      <h2>Товары</h2>
+      <ul class="cart-items" id="cart-items"></ul>
+    </section>
+    <aside class="panel order-summary">
+      <h2>Итого</h2>
+      <dl class="totals">
+        <div><dt>Товары</dt><dd id="cart-subtotal"></dd></div>
+      </dl>
+      <a class="button" id="checkout-link" href="order.html">Перейти к оформлению</a>
+      <p class="spec">Доставка рассчитывается при оформлении.</p>
+    </aside>
+  </div>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <section class="footer-banner" data-reveal>
+      <div>
+        <h2>Поможем с выбором</h2>
+        <p>Подскажем, как оценить состояние устройства и что проверить при самовывозе.</p>
+      </div>
+      <a class="button" href="catalog.html">Посмотреть каталог</a>
+    </section>
+    <div class="foot" data-reveal>
+      <div class="footer-brand">
+        <a class="brand" href="index.html">
+  <span class="brand-name">Ре<span>сток</span></span>
+  <span class="brand-caption">Магазин б/у техники</span>
+</a>
+        <p>Смартфоны, ноутбуки, планшеты и аксессуары с пробегом.</p>
+      </div>
+      <section>
+        <h2>Покупателям</h2>
+        <ul>
+          <li><a href="index.html">Главная</a></li>
+          <li><a href="catalog.html">Каталог</a></li>
+          <li><a href="about.html">О нас</a></li>
+        </ul>
+      </section>
+      <section>
+        <h2>Связаться</h2>
+        <address><a href="contacts.html#address">Москва, просп. Вернадского, 113</a></address>
+        <p>Ежедневно с 10:00 до 20:00</p>
+        <a href="mailto:shop@restok.example">shop@restok.example</a>
+      </section>
+    </div>
+    <div class="footer-bottom"><small>© 2026 Ресток</small><a href="#top">Наверх</a></div>
+  </div>
+</footer>
+</body>
+</html>

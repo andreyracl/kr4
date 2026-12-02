@@ -1,0 +1,41 @@
+@media (min-width: 40rem) {
+  .mast nav a { padding-inline: .6rem; }
+  .wrap { width: min(calc(100% - 3rem), var(--wrap)); }
+  .grid, .fields, .location, .foot { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .field-wide, .pickup-panel { grid-column: 1 / -1; }
+  .benefits { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .benefits p + p { border-top: 0; border-left: 1px solid var(--line); }
+  .hero-layout { padding-block: 3.4rem; }
+  .footer-banner, .order-form { padding: 1.5rem; }
+}
+@media (min-width: 50rem) {
+  .mast nav { order: 0; width: auto; }
+}
+@media (min-width: 58rem) {
+  .catalog-head { grid-template-columns: minmax(0, 1fr) minmax(19rem, 26rem); gap: 1.5rem; }
+  .hero-layout, .product { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2.2rem; }
+  .hero-layout { grid-template-columns: .94fr 1.06fr; }
+  .catalog { grid-template-columns: 13.5rem minmax(0, 1fr); align-items: start; gap: 1.5rem; }
+  .foot { grid-template-columns: 1.4fr 1fr 1.25fr; }
+  .checkout-layout { grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); gap: 1.5rem; }
+  .order-summary { position: sticky; top: 1rem; }
+  .filters { position: sticky; top: 1rem; }
+}
+@media (min-width: 64rem) {
+  .featured { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+@media (min-width: 74rem) {
+  .catalog-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .hero-layout { padding-block: 4rem; }
+}
+
+@media (min-width: 40rem) {
+  .about-facts { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .about-facts > div:nth-child(n+3) { border-top: 0; }
+  .about-facts > div + div { border-left: 1px solid var(--line); }
+  .about-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (min-width: 58rem) {
+  .about-intro { grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: 2.5rem; }
+  .about-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}

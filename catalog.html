@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Ресток — магазин б/у техники в Москве. Каталог проверенных устройств с описанием состояния.">
+  <title>Каталог — Ресток</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <script defer src="js/data.js"></script>
+  <script defer src="js/main.js"></script>
+  <script defer src="js/cart.js"></script>
+</head>
+<body id="top">
+<a class="skip" href="#main">К содержанию</a>
+<header class="site-header">
+  <div class="topbar"><div class="wrap topbar-inner">
+    <a href="contacts.html#address">м. «Юго-Западная»</a>
+    <span>Ежедневно с 10:00 до 20:00</span>
+    <a href="contacts.html#address">Москва, просп. Вернадского, 113</a>
+  </div></div>
+  <div class="wrap mast">
+    <a class="brand" href="index.html">
+  <span class="brand-name">Ре<span>сток</span></span>
+  <span class="brand-caption">Магазин б/у техники</span>
+</a>
+    <nav>
+        <a href="index.html">Главная</a>
+        <a href="catalog.html" aria-current="page">Каталог</a>
+        <a href="about.html">О нас</a>
+        <a href="contacts.html">Контакты</a>
+    </nav>
+    <div class="header-actions">
+      <a class="button small" href="cart.html">Корзина<span data-cart-count hidden></span></a>
+    </div>
+  </div>
+</header>
+<p class="visually-hidden" id="cart-feedback" role="status"></p>
+<main id="main" class="wrap">
+  <div class="pagehead catalog-head" data-catalog-enter>
+    <div>
+      <h1>Каталог техники</h1>
+      <p class="lead">Сравните цены, состояние и комплектацию устройств.</p>
+    </div>
+    <form class="search-form" action="catalog.html" method="get" role="search">
+      <label for="store-search">Поиск по каталогу</label>
+      <div class="search-fields">
+        <input id="store-search" type="search" name="q" placeholder="Например, iPhone" maxlength="100">
+        <button class="button" type="submit">Найти</button>
+      </div>
+    </form>
+  </div>
+  <div class="catalog">
+    <form class="filters" id="catalog-filters" data-catalog-enter>
+      <div class="filter-heading">
+        <h2>Фильтры</h2>
+        <button class="text-button" type="reset">Сбросить</button>
+      </div>
+      <label class="filter-field">Категория
+        <select name="category">
+          <option value="">Все категории</option>
+          <option>Смартфоны</option><option>Ноутбуки</option>
+          <option>Планшеты</option><option>Аудио</option>
+          <option>Аксессуары</option><option>Консоли</option>
+        </select>
+      </label>
+      <label class="filter-field">Состояние
+        <select name="condition">
+          <option value="">Любое</option>
+          <option>Отличное</option><option>Хорошее</option>
+        </select>
+      </label>
+      <label class="filter-field">Цена до, ₽
+        <input type="number" inputmode="numeric" name="maxPrice" min="0" step="1" placeholder="Без ограничения">
+      </label>
+      <label class="stock-filter"><input type="checkbox" name="stock"> Только в наличии</label>
+    </form>
+    <div>
+      <div class="catalog-toolbar" data-catalog-enter>
+        <div>
+          <p class="results" role="status" id="results">Позиций в каталоге: 10</p>
+          <a class="under" id="clear-search" href="catalog.html" hidden>Очистить поиск</a>
+        </div>
+        <label class="sort-field">Сортировка
+          <select id="sort-products">
+            <option value="">По умолчанию</option>
+            <option value="asc">Сначала дешевле</option>
+            <option value="desc">Сначала дороже</option>
+          </select>
+        </label>
+      </div>
+      <div class="grid catalog-grid">
+      <article class="card" data-reveal data-item="iphone-13" data-category="Смартфоны">
+        <a class="card-link" href="product.html?item=iphone-13">
+          <div class="card-image">
+            <img src="images/iphone-13-320.webp" srcset="images/iphone-13-320.webp 320w, images/iphone-13-512.webp 512w"
+             sizes="(min-width: 76rem) 18rem, (min-width: 74rem) 25vw, (min-width: 58rem) 38vw, (min-width: 40rem) 46vw, 92vw" alt="Тёмный iPhone с двойной камерой" width="512" height="512" loading="lazy">
+            <span class="condition">Отличное</span>
+          </div>
+          <div class="card-info">
+            <h2>iPhone 13</h2>
+            <p class="spec">128 ГБ · тёмная ночь</p>
+            <p class="prices"><strong>36 900 ₽</strong> <del>42 900 ₽</del></p>
+          </div>
+        </a>
+        <div class="card-action"><button class="button" type="button" data-add-product="iphone-13" aria-label="Добавить в корзину: iPhone 13" disabled>В корзину</button></div>
+      </article>
+      <article class="card" data-reveal data-item="galaxy-s22" data-category="Смартфоны">
+        <a class="card-link" href="product.html?item=galaxy-s22">
+          <div class="card-image">
+            <img src="images/galaxy-s22-320.webp" srcset="images/galaxy-s22-320.webp 320w, images/galaxy-s22-512.webp 512w"
+             sizes="(min-width: 76rem) 18rem, (min-width: 74rem) 25vw, (min-width: 58rem) 38vw, (min-width: 40rem) 46vw, 92vw" alt="Белый смартфон Samsung с тремя камерами" width="512" height="512" loading="lazy">
+            <span class="condition">Хорошее</span>
+          </div>
+          <div class="card-info">
+            <h2>Samsung Galaxy S22</h2>
+            <p class="spec">128 ГБ · белый</p>
+            <p class="prices"><strong>26 900 ₽</strong> <del>31 900 ₽</del></p>
+          </div>
+        </a>
+        <div class="card-action"><button class="button" type="button" data-add-product="galaxy-s22" aria-label="Добавить в корзину: Samsung Galaxy S22" disabled>В корзину</button></div>
+      </article>
+      <article class="card" data-reveal data-item="macbook-air" data-category="Ноутбуки">
+        <a class="card-link" href="product.html?item=macbook-air">
+          <div class="card-image">
+            <img src="images/macbook-air-320.webp" srcset="images/macbook-air-320.webp 320w, images/macbook-air-512.webp 512w"
+             sizes="(min-width: 76rem) 18rem, (min-width: 74rem) 25vw, (min-width: 58rem) 38vw, (min-width: 40rem) 46vw, 92vw" alt="Открытый серебристый ноутбук с синим экраном" width="512" height="512" loading="lazy">
+            <span class="condition">Отличное</span>
+          </div>
+          <div class="card-info">
+            <h2>MacBook Air M1</h2>
+            <p class="spec">8 / 256 ГБ · серебристый</p>
+            <p class="prices"><strong>49 900 ₽</strong> <del>57 900 ₽</del></p>
+          </div>
+        </a>
+        <div class="card-action"><button class="button" type="button" data-add-product="macbook-air" aria-label="Добавить в корзину: MacBook Air M1" disabled>В корзину</button></div>
+      </article>
+      <article class="card" data-reveal data-item="thinkpad-t14" data-category="Ноутбуки">
+        <a class="card-link" href="product.html?item=thinkpad-t14">
+          <div class="card-image">
+            <img src="images/thinkpad-t14-320.webp" srcset="images/thinkpad-t14-320.webp 320w, images/thinkpad-t14-512.webp 512w"
+             sizes="(min-width: 76rem) 18rem, (min-width: 74rem) 25vw, (min-width: 58rem) 38vw, (min-width: 40rem) 46vw, 92vw" alt="Чёрный ноутбук с красным джойстиком на клавиатуре" width="512" height="512" loading="lazy">
+            <span class="condition">Хорошее</span>
+          </div>
+          <div class="card-info">
+            <h2>Lenovo ThinkPad T14</h2>
+            <p class="spec">16 / 512 ГБ · чёрный</p>
+            <p class="prices"><strong>32 900 ₽</strong> <del>38 900 ₽</del></p>
+          </div>
+        </a>
+        <div class="card-action"><button class="button" type="button" data-add-product="thinkpad-t14" aria-label="Добавить в корзину: Lenovo ThinkPad T14" disabled>В корзину</button></div>
+      </article>
+      <article class="card" data-reveal data-item="ipad-air" data-category="Планшеты">
+        <a class="card-link" href="product.html?item=ipad-air">
+          <div class="card-image">
+            <img src="images/ipad-air-320.webp" srcset="images/ipad-air-320.webp 320w, images/ipad-air-512.webp 512w"
+             sizes="(min-width: 76rem) 18rem, (min-width: 74rem) 25vw, (min-width: 58rem) 38vw, (min-width: 40rem) 46vw, 92vw" alt="Планшет с синим экраном и стилусом рядом" width="512" height="512" loading="lazy">
+            <span class="condition">Отличное</span>
+          </div>
+          <div class="card-info">
+            <h2>iPad Air 4</h2>
+            <p class="spec">64 ГБ · Wi‑Fi</p>
+            <p class="prices"><strong>32 900 ₽</strong> <del>38 900 ₽</del></p>
+          </div>
+        </a>
+        <div class="card-action"><button class="button" type="button" data-add-product="ipad-air" aria-label="Добавить в корзину: iPad Air 4" disabled>В корзину</button></div>
+      </article>
+      <article class="card" data-reveal data-item="sony-xm4" data-category="Аудио">
+        <a class="card-link" href="product.html?item=sony-xm4">
+          <div class="card-image">
+            <img src="images/sony-xm4-320.webp" srcset="images/sony-xm4-320.webp 320w, images/sony-xm4-512.webp 512w"
+             sizes="(min-width: 76rem) 18rem, (min-width: 74rem) 25vw, (min-width: 58rem) 38vw, (min-width: 40rem) 46vw, 92vw" alt="Чёрные полноразмерные наушники Sony" width="512" height="512" loading="lazy">
+            <span class="condition">Отличное</span>
+          </div>
+          <div class="card-info">
+            <h2>Sony WH‑1000XM4</h2>
+            <p class="spec">Bluetooth · чёрные</p>
+            <p class="prices"><strong>17 900 ₽</strong> <del>20 900 ₽</del></p>
+          </div>
+        </a>
+        <div class="card-action"><button class="button" type="button" data-add-product="sony-xm4" aria-label="Добавить в корзину: Sony WH‑1000XM4" disabled>В корзину</button></div>
+      </article>
+      <article class="card" data-reveal data-item="apple-watch" data-category="Аксессуары">
+        <a class="card-link" href="product.html?item=apple-watch">
+          <div class="card-image">
+            <img src="images/apple-watch-320.webp" srcset="images/apple-watch-320.webp 320w, images/apple-watch-512.webp 512w"
+             sizes="(min-width: 76rem) 18rem, (min-width: 74rem) 25vw, (min-width: 58rem) 38vw, (min-width: 40rem) 46vw, 92vw" alt="Серебристые часы с тёмно-синим ремешком" width="512" height="512" loading="lazy">
+            <span class="condition">Хорошее</span>
+          </div>
+          <div class="card-info">
+            <h2>Apple Watch SE</h2>
+            <p class="spec">40 мм · серебристые</p>
+            <p class="prices"><strong>14 900 ₽</strong> <del>17 900 ₽</del></p>
+          </div>
+        </a>
+        <div class="card-action"><button class="button" type="button" data-add-product="apple-watch" aria-label="Добавить в корзину: Apple Watch SE" disabled>В корзину</button></div>
+      </article>
+      <article class="card" data-reveal data-item="switch-oled" data-category="Консоли">
+        <a class="card-link" href="product.html?item=switch-oled">
+          <div class="card-image">
+            <img src="images/switch-oled-320.webp" srcset="images/switch-oled-320.webp 320w, images/switch-oled-512.webp 512w"
+             sizes="(min-width: 76rem) 18rem, (min-width: 74rem) 25vw, (min-width: 58rem) 38vw, (min-width: 40rem) 46vw, 92vw" alt="Портативная консоль с белыми контроллерами" width="512" height="512" loading="lazy">
+            <span class="condition">Отличное</span>
+          </div>
+          <div class="card-info">
+            <h2>Nintendo Switch OLED</h2>
+            <p class="spec">64 ГБ · белая</p>
+            <p class="prices"><strong>26 900 ₽</strong> <del>30 900 ₽</del></p>
+          </div>
+        </a>
+        <div class="card-action"><button class="button" type="button" data-add-product="switch-oled" aria-label="Добавить в корзину: Nintendo Switch OLED" disabled>В корзину</button></div>
+      </article>
+      <article class="card" data-reveal data-item="jbl-flip" data-category="Аудио">
+        <a class="card-link" href="product.html?item=jbl-flip">
+          <div class="card-image">
+            <img src="images/jbl-flip-320.webp" srcset="images/jbl-flip-320.webp 320w, images/jbl-flip-512.webp 512w"
+             sizes="(min-width: 76rem) 18rem, (min-width: 74rem) 25vw, (min-width: 58rem) 38vw, (min-width: 40rem) 46vw, 92vw" alt="Синяя цилиндрическая колонка из ткани" width="512" height="512" loading="lazy">
+            <span class="condition">Хорошее</span>
+          </div>
+          <div class="card-info">
+            <h2>JBL Flip 6</h2>
+            <p class="spec">Bluetooth · синяя</p>
+            <p class="prices"><strong>6 900 ₽</strong> <del>7 900 ₽</del></p>
+          </div>
+        </a>
+        <div class="card-action"><button class="button" type="button" data-add-product="jbl-flip" aria-label="Добавить в корзину: JBL Flip 6" disabled>В корзину</button></div>
+      </article>
+      <article class="card" data-reveal data-item="redmi-note" data-category="Смартфоны">
+        <a class="card-link" href="product.html?item=redmi-note">
+          <div class="card-image">
+            <img src="images/redmi-note-320.webp" srcset="images/redmi-note-320.webp 320w, images/redmi-note-512.webp 512w"
+             sizes="(min-width: 76rem) 18rem, (min-width: 74rem) 25vw, (min-width: 58rem) 38vw, (min-width: 40rem) 46vw, 92vw" alt="Графитовый смартфон с цветным экраном" width="512" height="512" loading="lazy">
+            <span class="condition sold">Нет в наличии</span>
+          </div>
+          <div class="card-info">
+            <h2>Xiaomi Redmi Note 12</h2>
+            <p class="spec">128 ГБ · графит</p>
+            <p class="prices"><strong>9 900 ₽</strong> <del>11 900 ₽</del></p>
+          </div>
+        </a>
+        <div class="card-action"><button class="button" type="button" disabled>Нет в наличии</button></div>
+      </article>
+      </div>
+    </div>
+  </div>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <section class="footer-banner" data-reveal>
+      <div>
+        <h2>Поможем с выбором</h2>
+        <p>Подскажем, как оценить состояние устройства и что проверить при самовывозе.</p>
+      </div>
+      <a class="button" href="contacts.html">Связаться с нами</a>
+    </section>
+    <div class="foot" data-reveal>
+      <div class="footer-brand">
+        <a class="brand" href="index.html">
+  <span class="brand-name">Ре<span>сток</span></span>
+  <span class="brand-caption">Магазин б/у техники</span>
+</a>
+        <p>Смартфоны, ноутбуки, планшеты и аксессуары с пробегом.</p>
+      </div>
+      <section>
+        <h2>Покупателям</h2>
+        <ul>
+          <li><a href="index.html">Главная</a></li>
+          <li><a href="catalog.html">Каталог</a></li>
+          <li><a href="about.html">О нас</a></li>
+        </ul>
+      </section>
+      <section>
+        <h2>Связаться</h2>
+        <address><a href="contacts.html#address">Москва, просп. Вернадского, 113</a></address>
+        <p>Ежедневно с 10:00 до 20:00</p>
+        <a href="mailto:shop@restok.example">shop@restok.example</a>
+      </section>
+    </div>
+    <div class="footer-bottom"><small>© 2026 Ресток</small><a href="#top">Наверх</a></div>
+  </div>
+</footer>
+</body>
+</html>
